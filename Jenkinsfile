@@ -13,7 +13,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'develop', url: '/path/to/your/local/repo/jenkins-demo-project'
+                git branch: 'develop', url: 'https://github.com/Demonit24/L6.git'
                 // Для реального репозитория: url: 'https://github.com/your-repo/jenkins-demo-project.git'
             }
         }

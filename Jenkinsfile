@@ -20,13 +20,13 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean compile'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
             post {
                 always {
@@ -37,7 +37,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                sh 'mvn package -DskipTests'
+                bat 'mvn package -DskipTests'
             }
             post {
                 success {
@@ -48,7 +48,7 @@ pipeline {
 
         stage('Code Analysis') {
             steps {
-                sh 'mvn checkstyle:checkstyle'
+                bat 'mvn checkstyle:checkstyle'
                 // или использовать SonarQube если настроен
             }
         }
@@ -60,7 +60,7 @@ pipeline {
             steps {
                 echo 'Deploying to staging environment...'
                 // Здесь могут быть команды деплоя
-                sh 'echo "Staging deployment completed"'
+                bat 'echo "Staging deployment completed"'
             }
         }
 
@@ -70,7 +70,7 @@ pipeline {
             }
             steps {
                 echo 'Starting production release...'
-                sh '''
+                bat '''
                     java -jar target/jenkins-demo-1.0-SNAPSHOT.jar
                     echo "Production release completed"
                 '''
@@ -83,7 +83,7 @@ pipeline {
             emailext (
                 subject: "Build Result: ${currentBuild.fullDisplayName}",
                 body: "Build ${currentBuild.result}: ${env.BUILD_URL}",
-                to: "developer@example.com"
+                to: "denis240507b@gmail.com"
             )
         }
         success {
